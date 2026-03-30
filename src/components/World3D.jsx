@@ -4,6 +4,8 @@ import { Text } from '@react-three/drei'
 import * as THREE from 'three'
 import NPCManager from './NPCManager'
 import LODGroup from './LODGroup'
+import { FireEffect } from './ParticleEffects'
+import WildlifeSystem from './WildlifeSystem'
 
 function Ground() {
   const [ref] = usePlane(() => ({
@@ -367,22 +369,22 @@ function Rock({ position, scale = 1 }) {
   )
 }
 
-export default function World3D({ mission, onEnemyDefeated }) {
+export default function World3D({ mission, onEnemyDefeated, onLocationVisit, timeOfDay }) {
   return (
     <>
       <Ground />
       
       {/* Kasaba binaları - LOD ile */}
       <LODGroup position={[0, 0, -30]} maxDistance={150}>
-        <Saloon position={[0, 0, -30]} />
+        <Saloon position={[0, 0, -30]} onVisit={() => onLocationVisit?.('Saloon')} />
       </LODGroup>
       
       <LODGroup position={[30, 0, -30]} maxDistance={150}>
-        <Bank position={[30, 0, -30]} />
+        <Bank position={[30, 0, -30]} onVisit={() => onLocationVisit?.('Bank')} />
       </LODGroup>
       
       <LODGroup position={[-30, 0, -30]} maxDistance={150}>
-        <SheriffOffice position={[-30, 0, -30]} />
+        <SheriffOffice position={[-30, 0, -30]} onVisit={() => onLocationVisit?.('Sheriff Office')} />
       </LODGroup>
       
       <LODGroup position={[30, 0, 0]} maxDistance={150}>
@@ -473,6 +475,29 @@ export default function World3D({ mission, onEnemyDefeated }) {
       
       {/* NPC'ler ve Atlar */}
       <NPCManager mission={mission} onEnemyDefeated={onEnemyDefeated} />
+      
+      {/* Vahşi Hayvanlar */}
+      <WildlifeSystem />
+      
+      {/* Kamp Ateşleri */}
+      <LODGroup position={[-10, 0, -15]} maxDistance={80}>
+        <FireEffect position={[-10, 0.5, -15]} />
+      </LODGroup>
+      <LODGroup position={[15, 0, -20]} maxDistance={80}>
+        <FireEffect position={[15, 0.5, -20]} />
+      </LODGroup>
+      <LODGroup position={[-25, 0, 10]} maxDistance={80}>
+        <FireEffect position={[-25, 0.5, 10]} />
+      </LODGroup>
+      
+      {/* Fenerler - Gece için */}
+      {timeOfDay && (timeOfDay < 6 || timeOfDay > 18) && (
+        <>
+          <pointLight position={[0, 3, -30]} intensity={3} distance={15} color="#ff8800" castShadow />
+          <pointLight position={[30, 3, -30]} intensity={3} distance={15} color="#ff8800" castShadow />
+          <pointLight position={[-30, 3, -30]} intensity={3} distance={15} color="#ff8800" castShadow />
+        </>
+      )}
       
       <fog attach="fog" args={['#d2b48c', 80, 300]} />
     </>

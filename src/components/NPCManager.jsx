@@ -10,6 +10,7 @@ export default function NPCManager({ mission, onEnemyDefeated }) {
     // Şerifler - KASABA MERKEZİNDE
     { id: 'sheriff1', type: 'lawman', position: [-28, 0, -28], name: 'Şerif Morgan' },
     { id: 'deputy1', type: 'lawman', position: [-32, 0, -32], name: 'Yardımcı Davis' },
+    { id: 'deputy2', type: 'lawman', position: [-26, 0, -32], name: 'Yardımcı Miller' },
     
     // Siviller - KASABA MERKEZİNDE
     { id: 'barman', type: 'civilian', position: [2, 0, -28], name: 'Barmen Joe' },
@@ -20,6 +21,16 @@ export default function NPCManager({ mission, onEnemyDefeated }) {
     { id: 'sadie', type: 'civilian', position: [8, 0, -25], name: 'Sadie Adler' },
     { id: 'charles', type: 'civilian', position: [-15, 0, -25], name: 'Charles Smith' },
     { id: 'hosea', type: 'civilian', position: [15, 0, -35], name: 'Hosea Matthews' },
+    { id: 'dutch', type: 'civilian', position: [-8, 0, -30], name: 'Dutch van der Linde' },
+    { id: 'micah', type: 'civilian', position: [12, 0, -30], name: 'Micah Bell' },
+    { id: 'bill', type: 'civilian', position: [-12, 0, -40], name: 'Bill Williamson' },
+    { id: 'javier', type: 'civilian', position: [18, 0, -40], name: 'Javier Escuella' },
+    { id: 'lenny', type: 'civilian', position: [-18, 0, -20], name: 'Lenny Summers' },
+    { id: 'sean', type: 'civilian', position: [20, 0, -20], name: 'Sean MacGuire' },
+    { id: 'tilly', type: 'civilian', position: [-3, 0, -20], name: 'Tilly Jackson' },
+    { id: 'karen', type: 'civilian', position: [3, 0, -20], name: 'Karen Jones' },
+    { id: 'pearson', type: 'civilian', position: [25, 0, -35], name: 'Simon Pearson' },
+    { id: 'strauss', type: 'civilian', position: [28, 0, -25], name: 'Leopold Strauss' },
   ]
 
   useEffect(() => {

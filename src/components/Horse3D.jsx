@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { useBox } from '@react-three/cannon'
 import { Text } from '@react-three/drei'
+import audioSystem from '../systems/AudioSystem'
 
 export default function Horse3D({ position, name = 'Buell' }) {
   const [ref, api] = useBox(() => ({
@@ -12,8 +13,9 @@ export default function Horse3D({ position, name = 'Buell' }) {
 
   const legRefs = useRef([])
   const tailRef = useRef()
+  const neighTimer = useRef(0)
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     // Bacak animasyonu (yürüme)
     const time = state.clock.elapsedTime
     legRefs.current.forEach((leg, i) => {
@@ -25,6 +27,15 @@ export default function Horse3D({ position, name = 'Buell' }) {
     // Kuyruk sallama
     if (tailRef.current) {
       tailRef.current.rotation.z = Math.sin(time * 3) * 0.2
+    }
+    
+    // Rastgele kişneme
+    neighTimer.current -= delta
+    if (neighTimer.current <= 0) {
+      if (Math.random() < 0.01) {
+        audioSystem.playHorseNeigh()
+        neighTimer.current = 10 + Math.random() * 20 // 10-30 saniye arası
+      }
     }
   })
 

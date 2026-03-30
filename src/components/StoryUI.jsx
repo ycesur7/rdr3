@@ -1,12 +1,22 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import useGameStore from '../store/gameStore'
 import Crosshair from './Crosshair'
 
-export default function StoryUI({ mission, onExit, missionComplete, objectivesCompleted, enemiesDefeated, totalEnemies }) {
+export default function StoryUI({ mission, onExit, missionComplete, objectivesCompleted, enemiesDefeated, totalEnemies, questActive, onManualComplete, timeOfDay }) {
   const { player } = useGameStore()
   const weapon = player.weapons[player.currentWeapon]
   const [recoil, setRecoil] = useState(0)
   const [isAiming, setIsAiming] = useState(false)
+  const [damageFlash, setDamageFlash] = useState(0)
+  const lastHealth = useRef(player.health)
+  
+  useEffect(() => {
+    if (player.health < lastHealth.current) {
+      setDamageFlash(1)
+      setTimeout(() => setDamageFlash(0), 300)
+    }
+    lastHealth.current = player.health
+  }, [player.health])
 
   useEffect(() => {
     const handleMouseDown = (e) => {
@@ -32,12 +42,20 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
 
   return (
     <div className="absolute inset-0 pointer-events-none">
-      {/* Nişangah */}
+      {damageFlash > 0 && (
+        <div 
+          className="absolute inset-0 bg-red-600 pointer-events-none transition-opacity duration-300"
+          style={{ opacity: damageFlash * 0.4 }}
+        />
+      )}
+      
+      {player.health < 30 && (
+        <div className="absolute inset-0 border-8 border-red-600 animate-pulse pointer-events-none" />
+      )}
+      
       <Crosshair isAiming={isAiming} recoil={recoil} />
       
-      {/* Sol Üst - Sağlık ve Stamina */}
       <div className="absolute top-6 left-6 space-y-3">
-        {/* Sağlık */}
         <div className="flex items-center gap-3 bg-black/60 px-4 py-2 rounded-lg backdrop-blur-sm">
           <span className="text-red-500 text-2xl">❤️</span>
           <div className="w-48 h-4 bg-gray-800 rounded-full overflow-hidden border-2 border-red-900">
@@ -49,7 +67,6 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
           <span className="text-white font-bold">{Math.floor(player.health)}</span>
         </div>
 
-        {/* Stamina */}
         <div className="flex items-center gap-3 bg-black/60 px-4 py-2 rounded-lg backdrop-blur-sm">
           <span className="text-yellow-500 text-2xl">⚡</span>
           <div className="w-48 h-4 bg-gray-800 rounded-full overflow-hidden border-2 border-yellow-900">
@@ -60,7 +77,6 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
           </div>
         </div>
 
-        {/* Dead Eye */}
         <div className="flex items-center gap-3 bg-black/60 px-4 py-2 rounded-lg backdrop-blur-sm">
           <span className="text-blue-500 text-2xl">👁️</span>
           <div className="w-48 h-4 bg-gray-800 rounded-full overflow-hidden border-2 border-blue-900">
@@ -72,12 +88,10 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
         </div>
       </div>
 
-      {/* Sağ Üst - Görev Bilgisi */}
       {mission && (
         <div className="absolute top-6 right-6 bg-black/70 px-6 py-4 rounded-lg backdrop-blur-sm border-2 border-amber-700 max-w-md">
           <div className="text-amber-400 font-bold text-lg mb-2">{mission.title}</div>
           
-          {/* Combat görevleri için düşman sayacı */}
           {mission.type === 'combat' && totalEnemies > 0 && (
             <div className="mb-3 text-red-400 font-bold text-xl">
               🎯 Düşmanlar: {enemiesDefeated}/{totalEnemies}
@@ -99,14 +113,21 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
               )
             })}
           </div>
+          
+          {questActive && (mission.type === 'rescue' || mission.type === 'heist' || (mission.type === 'combat' && enemiesDefeated >= totalEnemies)) && (
+            <button
+              onClick={onManualComplete}
+              className="mt-4 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded pointer-events-auto transition-colors"
+            >
+              [M] Görevi Tamamla
+            </button>
+          )}
         </div>
       )}
 
-      {/* Sağ Alt - Silah Bilgisi */}
       <div className="absolute bottom-6 right-6 bg-black/70 px-6 py-4 rounded-lg backdrop-blur-sm border-2 border-amber-700">
         <div className="text-amber-400 font-bold mb-2">{weapon.name}</div>
         
-        {/* Mermi göstergesi */}
         <div className="flex items-center gap-2 mb-2">
           <div className="flex gap-1">
             {[...Array(weapon.maxAmmo)].map((_, i) => (
@@ -123,7 +144,6 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
           </span>
         </div>
 
-        {/* Silah istatistikleri */}
         <div className="text-xs text-gray-400 space-y-1">
           <div>Hasar: {weapon.damage}</div>
           <div>Menzil: {weapon.range}m</div>
@@ -131,7 +151,6 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
         </div>
       </div>
 
-      {/* Sol Alt - Honor ve Para */}
       <div className="absolute bottom-6 left-6 space-y-3">
         <div className="bg-black/70 px-6 py-3 rounded-lg backdrop-blur-sm border-2 border-green-700">
           <div className="text-green-400 font-bold text-xl">
@@ -152,7 +171,6 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
         </div>
       </div>
 
-      {/* Orta Alt - Kontroller */}
       <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-black/50 px-6 py-2 rounded-lg text-xs text-gray-300 space-x-4">
         <span>WASD - Hareket</span>
         <span>Shift - Koş</span>
@@ -160,12 +178,12 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
         <span>E - Konuş/Ata Bin</span>
         <span>F - Attan İn</span>
         <span>Alt - Kamera</span>
-        <span>Fare - Nişan/Ateş</span>
+        <span>I - Envanter</span>
+        <span>M - Görevi Bitir</span>
         <span>R - Doldur</span>
         <span>1-4 - Silah</span>
       </div>
 
-      {/* Görev Tamamlandı */}
       {missionComplete && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/80">
           <div className="text-center">
@@ -179,9 +197,13 @@ export default function StoryUI({ mission, onExit, missionComplete, objectivesCo
         </div>
       )}
 
-      {/* ESC Menüsü İpucu */}
-      <div className="absolute top-6 left-1/2 transform -translate-x-1/2 text-gray-400 text-sm">
-        ESC - Menü
+      <div className="absolute top-6 left-1/2 transform -translate-x-1/2 text-gray-400 text-sm flex items-center gap-4">
+        <span>ESC - Menü</span>
+        {timeOfDay !== undefined && (
+          <span className="text-amber-400 font-bold">
+            🕐 {Math.floor(timeOfDay)}:{String(Math.floor((timeOfDay % 1) * 60)).padStart(2, '0')}
+          </span>
+        )}
       </div>
     </div>
   )

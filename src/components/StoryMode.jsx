@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Physics } from '@react-three/cannon'
-import { Sky, PointerLockControls } from '@react-three/drei'
+import { PointerLockControls } from '@react-three/drei'
 import { EffectComposer, Bloom, Vignette } from '@react-three/postprocessing'
 import * as THREE from 'three'
 import World3D from './World3D'
@@ -9,6 +9,9 @@ import Player3D from './Player3D'
 import StoryUI from './StoryUI'
 import CinematicScene from './CinematicScene'
 import DialogueSystem from './DialogueSystem'
+import InventorySystem from './InventorySystem'
+import DayNightCycle from './DayNightCycle'
+import WantedSystem from './WantedSystem'
 import useGameStore from '../store/gameStore'
 import chapters from '../story/chapters.json'
 
@@ -22,6 +25,10 @@ export default function StoryMode({ onExit }) {
   const [enemiesDefeated, setEnemiesDefeated] = useState(0)
   const [showDialogue, setShowDialogue] = useState(false)
   const [currentNPC, setCurrentNPC] = useState(null)
+  const [questActive, setQuestActive] = useState(false)
+  const [visitedLocations, setVisitedLocations] = useState([])
+  const [showInventory, setShowInventory] = useState(false)
+  const [timeOfDay, setTimeOfDay] = useState(12)
   
   const { player, updatePlayer } = useGameStore()
 
@@ -41,13 +48,22 @@ export default function StoryMode({ onExit }) {
       document.exitPointerLock()
     }
     
+    const handleToggleInventory = () => {
+      setShowInventory(prev => !prev)
+      if (!showInventory) {
+        document.exitPointerLock()
+      }
+    }
+    
     window.addEventListener('npcInteract', handleNPCInteract)
     window.addEventListener('showNPCDialogue', handleShowDialogue)
+    window.addEventListener('toggleInventory', handleToggleInventory)
     return () => {
       window.removeEventListener('npcInteract', handleNPCInteract)
       window.removeEventListener('showNPCDialogue', handleShowDialogue)
+      window.removeEventListener('toggleInventory', handleToggleInventory)
     }
-  }, [])
+  }, [showInventory])
 
   useEffect(() => {
     // İlk sinematik
@@ -59,15 +75,32 @@ export default function StoryMode({ onExit }) {
     setEnemiesDefeated(0)
   }, [currentChapter, currentMission])
 
-  // Combat görevleri için düşman sayısı kontrolü - SADECE GÖREV DÜŞMANLARI
+  // Görev tamamlama kontrolü - GERÇEKÇİ
   useEffect(() => {
-    if (!mission || !gameStarted || showCinematic) return
+    if (!mission || !gameStarted || showCinematic || !questActive) return
+    
+    let completed = false
     
     if (mission.type === 'combat' && mission.enemies) {
-      // Görev tamamlanma kontrolü devre dışı - manuel tamamlama
-      console.log(`Düşman: ${enemiesDefeated}/${mission.enemies.length}`)
+      // Tüm düşmanlar öldürüldü mü?
+      if (enemiesDefeated >= mission.enemies.length) {
+        completed = true
+      }
+    } else if (mission.type === 'travel' && mission.location) {
+      // Hedefe ulaşıldı mı?
+      if (visitedLocations.includes(mission.location)) {
+        completed = true
+      }
+    } else if (mission.type === 'rescue' || mission.type === 'heist') {
+      // Manuel tamamlama - oyuncu M tuşuna basmalı
+      // veya belirli hedefler tamamlanmalı
     }
-  }, [enemiesDefeated, mission, gameStarted, showCinematic])
+    
+    if (completed) {
+      handleMissionComplete(mission.rewards)
+      setQuestActive(false)
+    }
+  }, [enemiesDefeated, visitedLocations, mission, gameStarted, showCinematic, questActive])
 
   const handleMissionComplete = (rewards) => {
     setMissionComplete(true)
@@ -109,11 +142,31 @@ export default function StoryMode({ onExit }) {
 
   const handleQuestAccept = (npcName) => {
     console.log(`${npcName} görevi kabul edildi!`)
-    updatePlayer({ money: player.money + 50 })
+    setQuestActive(true)
+    setShowDialogue(false)
+    setCurrentNPC(null)
+  }
+  
+  const handleLocationVisit = (locationName) => {
+    setVisitedLocations(prev => [...prev, locationName])
+  }
+  
+  const handleManualComplete = () => {
+    if (questActive && mission) {
+      handleMissionComplete(mission.rewards)
+      setQuestActive(false)
+    }
   }
 
   return (
     <div className="w-full h-full relative">
+      {/* Envanter Sistemi */}
+      {showInventory && (
+        <InventorySystem
+          onClose={() => setShowInventory(false)}
+        />
+      )}
+      
       {/* Diyalog Sistemi */}
       {showDialogue && currentNPC && (
         <DialogueSystem
@@ -152,39 +205,22 @@ export default function StoryMode({ onExit }) {
             }}
             dpr={[1, 2]}
           >
-            <color attach="background" args={['#87CEEB']} />
-            
-            {/* Işıklandırma - İYİLEŞTİRİLDİ */}
-            <ambientLight intensity={0.6} />
-            <directionalLight
-              position={[50, 50, 25]}
-              intensity={1.8}
-              castShadow
-              shadow-mapSize={[4096, 4096]}
-              shadow-camera-left={-150}
-              shadow-camera-right={150}
-              shadow-camera-top={150}
-              shadow-camera-bottom={-150}
-              shadow-bias={-0.0001}
-            />
-            <hemisphereLight
-              skyColor="#87CEEB"
-              groundColor="#c2b280"
-              intensity={0.5}
-            />
-            
-            {/* Gökyüzü */}
-            <Sky
-              distance={450000}
-              sunPosition={[100, 20, 100]}
-              inclination={0.6}
-              azimuth={0.25}
-            />
+            {/* Gece/Gündüz Döngüsü */}
+            <DayNightCycle onTimeChange={setTimeOfDay} />
             
             {/* Fizik Dünyası */}
             <Physics gravity={[0, -30, 0]} iterations={10}>
-              <World3D mission={mission} onEnemyDefeated={handleEnemyDefeated} />
-              <Player3D onMissionComplete={handleMissionComplete} mission={mission} />
+              <World3D 
+                mission={mission} 
+                onEnemyDefeated={handleEnemyDefeated}
+                onLocationVisit={handleLocationVisit}
+                timeOfDay={timeOfDay}
+              />
+              <Player3D 
+                onMissionComplete={handleManualComplete} 
+                mission={mission}
+                questActive={questActive}
+              />
             </Physics>
             
             {/* Post-Processing Efektleri - İYİLEŞTİRİLDİ */}
@@ -214,7 +250,13 @@ export default function StoryMode({ onExit }) {
             objectivesCompleted={objectivesCompleted}
             enemiesDefeated={enemiesDefeated}
             totalEnemies={mission?.enemies?.length || 0}
+            questActive={questActive}
+            onManualComplete={handleManualComplete}
+            timeOfDay={timeOfDay}
           />
+          
+          {/* Wanted System */}
+          <WantedSystem />
         </>
       )}
     </div>

@@ -9,9 +9,9 @@ import audioSystem from '../systems/AudioSystem'
 
 const keys = { w: false, a: false, s: false, d: false, shift: false }
 
-export default function Player3D({ mission }) {
+export default function Player3D({ mission, questActive, onMissionComplete }) {
   const { camera } = useThree()
-  const { player, fireWeapon, reloadWeapon } = useGameStore()
+  const { player, fireWeapon, reloadWeapon, takeDamage } = useGameStore()
   
   const [ref, api] = useSphere(() => ({
     mass: 80,
@@ -40,6 +40,24 @@ export default function Player3D({ mission }) {
       // Yere temas kontrolü - daha hassas
       setIsGrounded(Math.abs(v[1]) < 1 && p[1] < 2.2)
     })
+    
+    // NPC'lerden gelen ateş
+    const handleNPCShoot = (event) => {
+      const { from, damage } = event.detail
+      const distance = Math.sqrt(
+        Math.pow(from[0] - position.current[0], 2) +
+        Math.pow(from[2] - position.current[2], 2)
+      )
+      
+      // Mesafe kontrolü ve isabet şansı
+      if (distance < 50 && Math.random() < 0.3) {
+        takeDamage(damage)
+        audioSystem.playHitSound()
+        console.log('NPC saldırdı! Hasar:', damage, 'Kalan can:', player.health - damage)
+      }
+    }
+    
+    window.addEventListener('npcShoot', handleNPCShoot)
 
     const handleKeyDown = (e) => {
       const key = e.key.toLowerCase()
@@ -82,6 +100,16 @@ export default function Player3D({ mission }) {
       // Alt tuşu ile kamera değiştir
       if (key === 'alt') {
         setThirdPerson(prev => !prev)
+      }
+      
+      // M tuşu ile görevi tamamla (eğer koşullar sağlandıysa)
+      if (key === 'm' && questActive) {
+        onMissionComplete()
+      }
+      
+      // I tuşu ile envanter
+      if (key === 'i') {
+        window.dispatchEvent(new CustomEvent('toggleInventory'))
       }
       
       if (key === '1') useGameStore.getState().switchWeapon('revolver')
@@ -134,8 +162,9 @@ export default function Player3D({ mission }) {
       window.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('keyup', handleKeyUp)
       window.removeEventListener('mousedown', handleMouseDown)
+      window.removeEventListener('npcShoot', handleNPCShoot)
     }
-  }, [api, camera, player, fireWeapon, reloadWeapon, isGrounded, nearbyNPC, nearbyHorse, isOnHorse])
+  }, [api, camera, player, fireWeapon, reloadWeapon, isGrounded, nearbyNPC, nearbyHorse, isOnHorse, questActive, onMissionComplete, takeDamage])
 
   // NPC ve At yakınlık kontrolü
   useFrame(({ scene }) => {
@@ -195,8 +224,8 @@ export default function Player3D({ mission }) {
     const direction = new THREE.Vector3()
     // W ileri (negatif Z), S geri (pozitif Z)
     const frontVector = new THREE.Vector3(0, 0, -(Number(keys.w) - Number(keys.s)))
-    // A sola (negatif X), D sağa (pozitif X) - SON DÜZELTİLME
-    const sideVector = new THREE.Vector3(Number(keys.a) - Number(keys.d), 0, 0)
+    // D sağa (pozitif X), A sola (negatif X) - DOĞRU SIRA
+    const sideVector = new THREE.Vector3(Number(keys.d) - Number(keys.a), 0, 0)
 
     const currentSpeed = isOnHorse ? 35 : (keys.shift ? 25 : 15)
     speed.current = currentSpeed
@@ -211,6 +240,17 @@ export default function Player3D({ mission }) {
     
     // Rotasyonu sıfırla
     api.angularVelocity.set(0, 0, 0)
+    
+    // Ayak/At sesi - hareket halindeyken
+    if ((keys.w || keys.a || keys.s || keys.d) && isGrounded) {
+      if (Math.random() < 0.05) {
+        if (isOnHorse) {
+          audioSystem.playHorseGallop()
+        } else {
+          audioSystem.playFootstep()
+        }
+      }
+    }
   })
 
   return (

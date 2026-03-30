@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import audioSystem from '../systems/AudioSystem'
 
 export default function DialogueSystem({ npc, onClose, onQuestAccept }) {
   const [currentDialogue, setCurrentDialogue] = useState(0)
@@ -11,6 +12,12 @@ export default function DialogueSystem({ npc, onClose, onQuestAccept }) {
       quest: 'Kasaba dışında O\'Driscoll çetesinin kampı var. Onları temizlersen 100$ veririm.',
       accept: 'Harika! Kampları kuzeydoğuda, ağaçların arasında. Dikkatli ol!',
       reject: 'Anlıyorum. Ama yardıma ihtiyacımız var.'
+    },
+    'Yardımcı Davis': {
+      greeting: 'Selam! Şerifin yardımcısıyım. Kasabayı korumaya çalışıyoruz.',
+      quest: 'Haydutlar gece kasabaya saldırıyor. Devriye gezmeye yardım eder misin?',
+      accept: 'Süper! Gece buluşalım.',
+      reject: 'Tamam, başka birini bulurum.'
     },
     'Barmen Joe': {
       greeting: 'Merhaba dostum! Bir viski ister misin? İlk içki benden.',
@@ -35,6 +42,36 @@ export default function DialogueSystem({ npc, onClose, onQuestAccept }) {
       quest: 'Kurtlar koyunlarımı öldürüyor. Onları kovmama yardım eder misin?',
       accept: 'Harika! Çiftlik batıda, tepenin arkasında.',
       reject: 'Tamam... Kendim hallederim.'
+    },
+    'Dutch van der Linde': {
+      greeting: 'Ah, yeni bir yüz! Ben Dutch van der Linde. Bir planım var...',
+      quest: 'Tahiti\'ye gitmek için paraya ihtiyacım var. Bir tren soymaya ne dersin?',
+      accept: 'İşte benim adamım! Sadece bir plan daha...',
+      reject: 'İnancın yok mu? Peki.'
+    },
+    'Sadie Adler': {
+      greeting: 'Merhaba. Ben Sadie. Kocamı O\'Driscoll\'lar öldürdü.',
+      quest: 'İntikam almak istiyorum. Benimle gelir misin?',
+      accept: 'Teşekkürler. Onlara acı çektireceğiz.',
+      reject: 'Anlıyorum. Yalnız giderim.'
+    },
+    'Charles Smith': {
+      greeting: 'Selam. Ben Charles. Avcılık ve izcilikle ilgileniyorum.',
+      quest: 'Kasaba için et avlamam lazım. Yardım eder misin?',
+      accept: 'Harika! Geyikler kuzeyde, ormanda.',
+      reject: 'Sorun değil. Yalnız giderim.'
+    },
+    'Hosea Matthews': {
+      greeting: 'Ah, genç adam! Ben Hosea. Yaşlı bir dolandırıcıyım.',
+      quest: 'Kasabadaki zengin bir adamı dolandırmak istiyorum. İlgilenir misin?',
+      accept: 'Mükemmel! Planı anlatayım...',
+      reject: 'Anlıyorum. Gençler artık macera istemiyor.'
+    },
+    'Micah Bell': {
+      greeting: 'Ne bakıyorsun? Ben Micah. Sorun mu var?',
+      quest: 'Bir çete kampını basmak istiyorum. Cesaretin var mı?',
+      accept: 'İşte gerçek bir kovboy! Hadi gidelim.',
+      reject: 'Korkak! Zaten beklemiyordum.'
     }
   }
 
@@ -59,6 +96,10 @@ export default function DialogueSystem({ npc, onClose, onQuestAccept }) {
     const interval = setInterval(() => {
       if (index < text.length) {
         setDisplayedText(text.slice(0, index + 1))
+        // Her 3 karakterde bir ses çal
+        if (index % 3 === 0) {
+          audioSystem.playNPCTalk()
+        }
         index++
       } else {
         setIsTyping(false)
