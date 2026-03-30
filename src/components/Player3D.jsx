@@ -195,8 +195,8 @@ export default function Player3D({ mission }) {
     const direction = new THREE.Vector3()
     // W ileri (negatif Z), S geri (pozitif Z)
     const frontVector = new THREE.Vector3(0, 0, -(Number(keys.w) - Number(keys.s)))
-    // D sağa (pozitif X), A sola (negatif X)
-    const sideVector = new THREE.Vector3(Number(keys.d) - Number(keys.a), 0, 0)
+    // A sola (negatif X), D sağa (pozitif X) - SON DÜZELTİLME
+    const sideVector = new THREE.Vector3(Number(keys.a) - Number(keys.d), 0, 0)
 
     const currentSpeed = isOnHorse ? 35 : (keys.shift ? 25 : 15)
     speed.current = currentSpeed
