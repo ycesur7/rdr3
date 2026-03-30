@@ -1,0 +1,476 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Bölüm I: Kaçış ve Yeni Başlangıç",
+      "description": "Arthur Morgan, Dutch'un çetesinden kaçarak Valentine kasabasına sığınır. Geçmişinden kaçarken yeni bir hayat kurmaya çalışır.",
+      "missions": [
+        {
+          "id": "m1_1",
+          "title": "Kasabaya Varış",
+          "type": "cinematic",
+          "location": "valentine_entrance",
+          "objectives": [
+            "Kasabaya gir",
+            "Lucky Star Saloon'u bul",
+            "Barmen ile konuş"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Arthur",
+              "text": "Uzun bir yolculuktu... Dutch'un adamları hala peşimde olabilir. Burada kimse beni tanımaz umarım.",
+              "emotion": "tired"
+            },
+            {
+              "speaker": "Barmen",
+              "text": "Hoş geldin yabancı. Yüzün tanıdık geldi ama sorun değil. Burada herkesin bir geçmişi var. İlk viski benden.",
+              "emotion": "friendly"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Teşekkürler dostum. İş arıyorum, bu civarda ne var?",
+              "emotion": "hopeful"
+            },
+            {
+              "speaker": "Barmen",
+              "text": "Şerif Morgan'a git. Kasabada haydut sorunu var, yardıma ihtiyacı olabilir.",
+              "emotion": "helpful"
+            }
+          ],
+          "rewards": {
+            "money": 25,
+            "honor": 10
+          }
+        },
+        {
+          "id": "m1_2",
+          "title": "Şerifle Tanışma",
+          "type": "dialogue",
+          "location": "sheriff_office",
+          "objectives": [
+            "Şerif ofisine git",
+            "Şerif Morgan ile konuş",
+            "İş teklifi al"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Şerif Morgan",
+              "text": "Sen yeni gelmiş olmalısın. Adın ne?",
+              "emotion": "suspicious"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Arthur... Arthur Callahan. İş arıyorum.",
+              "emotion": "cautious"
+            },
+            {
+              "speaker": "Şerif Morgan",
+              "text": "Silah kullanmasını biliyor musun? O'Driscoll çetesi yakınlarda. Kasabayı taciz ediyorlar.",
+              "emotion": "serious"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Evet, biraz deneyimim var.",
+              "emotion": "confident"
+            },
+            {
+              "speaker": "Şerif Morgan",
+              "text": "Güzel. Kasaba dışında kampları var. Git ve onları korkut. Ama öldürme, sadece korkut.",
+              "emotion": "commanding"
+            }
+          ],
+          "rewards": {
+            "money": 0,
+            "honor": 5
+          }
+        },
+        {
+          "id": "m1_3",
+          "title": "Haydut Kampını Temizle",
+          "type": "combat",
+          "location": "outlaw_camp_1",
+          "objectives": [
+            "Haydut kampına git (60, 0, 30)",
+            "3 haydutu etkisiz hale getir",
+            "Şerife geri dön"
+          ],
+          "enemies": [
+            { "type": "outlaw", "position": [60, 0, 30], "weapon": "revolver" },
+            { "type": "outlaw", "position": [65, 0, 35], "weapon": "repeater" },
+            { "type": "outlaw", "position": [62, 0, 38], "weapon": "shotgun" }
+          ],
+          "rewards": {
+            "money": 75,
+            "honor": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Bölüm II: Güven ve İhanet",
+      "description": "Arthur kasabada saygı kazanır ama geçmişi onu yakalamaya başlar.",
+      "missions": [
+        {
+          "id": "m2_1",
+          "title": "Banka Soygunu İstihbaratı",
+          "type": "stealth",
+          "location": "valentine_bank",
+          "objectives": [
+            "Bankaya git",
+            "Banker ile konuş",
+            "Şüpheli adamları takip et"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Banker",
+              "text": "Arthur! İyi ki geldin. Şüpheli adamlar bankayı gözetliyor. Soygun planlıyor olabilirler.",
+              "emotion": "worried"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Sakin ol. Onları bulacağım.",
+              "emotion": "determined"
+            }
+          ],
+          "rewards": {
+            "money": 50,
+            "honor": 20
+          }
+        },
+        {
+          "id": "m2_2",
+          "title": "Soygunu Engelle",
+          "type": "combat",
+          "location": "valentine_bank",
+          "objectives": [
+            "Haydutları durdur",
+            "Rehineleri kurtar",
+            "Çete liderini yakala"
+          ],
+          "enemies": [
+            { "type": "outlaw", "position": [28, 0, -28], "weapon": "shotgun" },
+            { "type": "outlaw", "position": [32, 0, -32], "weapon": "repeater" },
+            { "type": "outlaw", "position": [30, 0, -25], "weapon": "revolver" },
+            { "type": "boss", "position": [30, 0, -30], "weapon": "rifle", "health": 200 }
+          ],
+          "rewards": {
+            "money": 200,
+            "honor": 40
+          }
+        },
+        {
+          "id": "m2_3",
+          "title": "Tanıdık Yüz",
+          "type": "cinematic",
+          "location": "saloon",
+          "objectives": [
+            "Saloon'a dön",
+            "Gizemli yabancı ile konuş"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Gizemli Adam",
+              "text": "Arthur Morgan... Seni tanıdım. Dutch'un en iyi adamıydın.",
+              "emotion": "menacing"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "O hayat geride kaldı. Ne istiyorsun?",
+              "emotion": "angry"
+            },
+            {
+              "speaker": "Gizemli Adam",
+              "text": "Dutch seni arıyor. Ve bulacak. Ama ben sana bir şans veriyorum... Bana çalış.",
+              "emotion": "threatening"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Kimseye çalışmam artık. Defol git!",
+              "emotion": "defiant"
+            }
+          ],
+          "rewards": {
+            "money": 0,
+            "honor": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Bölüm III: Geçmişin Gölgesi",
+      "description": "Dutch'un adamları Valentine'e gelir. Arthur hem kasabayı hem de kendini korumak zorundadır.",
+      "missions": [
+        {
+          "id": "m3_1",
+          "title": "Pusu",
+          "type": "combat",
+          "location": "valentine_outskirts",
+          "objectives": [
+            "Dutch'un adamlarını püskürte düşür",
+            "Kasabayı savun",
+            "Micah Bell ile yüzleş"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Micah",
+              "text": "Arthur! Dutch seni geri istiyor. Ölü ya da diri!",
+              "emotion": "aggressive"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "O günler bitti Micah. Geri dönmeyeceğim!",
+              "emotion": "determined"
+            }
+          ],
+          "enemies": [
+            { "type": "outlaw", "position": [-60, 0, -60], "weapon": "repeater" },
+            { "type": "outlaw", "position": [-55, 0, -65], "weapon": "rifle" },
+            { "type": "outlaw", "position": [-65, 0, -55], "weapon": "shotgun" },
+            { "type": "outlaw", "position": [-70, 0, -60], "weapon": "revolver" },
+            { "type": "boss", "position": [-62, 0, -62], "weapon": "rifle", "health": 300, "name": "Micah Bell" }
+          ],
+          "rewards": {
+            "money": 150,
+            "honor": 50
+          }
+        },
+        {
+          "id": "m3_2",
+          "title": "Karar Zamanı",
+          "type": "choice",
+          "location": "saloon",
+          "objectives": [
+            "Kasaba meclisi ile konuş",
+            "Kararını ver"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Şerif Morgan",
+              "text": "Arthur, kasabayı kurtardın. Ama Dutch gelecek. Burada kalırsan hepimizi tehlikeye atarsın.",
+              "emotion": "conflicted"
+            },
+            {
+              "speaker": "Mary",
+              "text": "Hayır! Arthur iyi bir adam. Ona ihtiyacımız var.",
+              "emotion": "defensive"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Haklısınız... Ama kaçmaktan yoruldum. Dutch'a karşı duracağım.",
+              "emotion": "resolved"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Kasabada kal ve Dutch'a karşı savaş",
+              "honorChange": 30,
+              "nextChapter": 4
+            },
+            {
+              "text": "Kasabayı terk et ve yeni bir yer bul",
+              "honorChange": -20,
+              "nextChapter": 5
+            }
+          ],
+          "rewards": {
+            "money": 100,
+            "honor": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Bölüm IV: Son Hesaplaşma",
+      "description": "Arthur, Dutch ve çetesiyle son kez karşı karşıya gelir. Kasabanın kaderi Arthur'un ellerinde.",
+      "missions": [
+        {
+          "id": "m4_1",
+          "title": "Savunma Hazırlıkları",
+          "type": "preparation",
+          "location": "valentine",
+          "objectives": [
+            "Kasaba halkını silahlandır",
+            "Barikatlar kur",
+            "Tuzaklar yerleştir"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Arthur",
+              "text": "Dutch yarın gelecek. Hazırlıklı olmalıyız!",
+              "emotion": "urgent"
+            },
+            {
+              "speaker": "Şerif Morgan",
+              "text": "Kasaba halkı seninle. Hep birlikte savaşacağız!",
+              "emotion": "brave"
+            }
+          ],
+          "rewards": {
+            "money": 0,
+            "honor": 25
+          }
+        },
+        {
+          "id": "m4_2",
+          "title": "Dutch'un Saldırısı",
+          "type": "combat",
+          "location": "valentine_center",
+          "objectives": [
+            "Çete üyelerini püskürte düşür",
+            "Kasaba halkını koru",
+            "Dutch ile yüzleş"
+          ],
+          "enemies": [
+            { "type": "outlaw", "position": [-40, 0, -70], "weapon": "rifle" },
+            { "type": "outlaw", "position": [-35, 0, -75], "weapon": "repeater" },
+            { "type": "outlaw", "position": [40, 0, -70], "weapon": "rifle" },
+            { "type": "outlaw", "position": [35, 0, -75], "weapon": "shotgun" },
+            { "type": "outlaw", "position": [0, 0, -80], "weapon": "repeater" },
+            { "type": "outlaw", "position": [-10, 0, -80], "weapon": "revolver" },
+            { "type": "outlaw", "position": [10, 0, -80], "weapon": "revolver" },
+            { "type": "boss", "position": [0, 0, -85], "weapon": "rifle", "health": 500, "name": "Dutch van der Linde" }
+          ],
+          "rewards": {
+            "money": 500,
+            "honor": 100
+          }
+        },
+        {
+          "id": "m4_3",
+          "title": "Son Konuşma",
+          "type": "cinematic",
+          "location": "valentine_center",
+          "objectives": [
+            "Dutch ile konuş",
+            "Kararını ver"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Dutch",
+              "text": "Arthur... Neden? Biz bir aileyiz! Sana her şeyi öğrettim!",
+              "emotion": "desperate"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Hayır Dutch. Sen sadece kendini düşünüyordun. İnsanları kullandın, öldürdün!",
+              "emotion": "angry"
+            },
+            {
+              "speaker": "Dutch",
+              "text": "Ben... Ben sadece hepimiz için daha iyi bir hayat istiyordum...",
+              "emotion": "broken"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Git Dutch. Bir daha dönme. Yoksa seni öldürürüm.",
+              "emotion": "cold"
+            }
+          ],
+          "choices": [
+            {
+              "text": "Dutch'u öldür",
+              "honorChange": -50,
+              "ending": "dark"
+            },
+            {
+              "text": "Dutch'u bırak gitsin",
+              "honorChange": 50,
+              "ending": "redemption"
+            }
+          ],
+          "rewards": {
+            "money": 1000,
+            "honor": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Bölüm V: Yeni Ufuklar",
+      "description": "Arthur kasabayı terk eder ve Meksika'ya doğru yola çıkar. Yeni maceralar onu beklemektedir.",
+      "missions": [
+        {
+          "id": "m5_1",
+          "title": "Veda",
+          "type": "cinematic",
+          "location": "valentine_exit",
+          "objectives": [
+            "Eşyalarını topla",
+            "Kasaba halkına veda et",
+            "Atına bin ve git"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Mary",
+              "text": "Gerçekten gidiyor musun Arthur?",
+              "emotion": "sad"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Evet Mary. Burada kalamam. Dutch geri gelebilir.",
+              "emotion": "regretful"
+            },
+            {
+              "speaker": "Mary",
+              "text": "Seni hiç unutmayacağım. Sen bu kasabayı kurtardın.",
+              "emotion": "grateful"
+            },
+            {
+              "speaker": "Arthur",
+              "text": "Ve siz bana yeniden yaşamayı öğrettiniz. Teşekkürler.",
+              "emotion": "thankful"
+            }
+          ],
+          "rewards": {
+            "money": 200,
+            "honor": 30
+          }
+        },
+        {
+          "id": "m5_2",
+          "title": "Meksika Yolu",
+          "type": "travel",
+          "location": "desert",
+          "objectives": [
+            "Çöle doğru at sür",
+            "Haydut pusularından kaç",
+            "Meksika sınırına ulaş"
+          ],
+          "enemies": [
+            { "type": "outlaw", "position": [-80, 0, 80], "weapon": "rifle" },
+            { "type": "outlaw", "position": [-75, 0, 85], "weapon": "repeater" }
+          ],
+          "rewards": {
+            "money": 100,
+            "honor": 10
+          }
+        },
+        {
+          "id": "m5_3",
+          "title": "Yeni Bir Hayat",
+          "type": "cinematic",
+          "location": "mexico_border",
+          "objectives": [
+            "Sınırı geç",
+            "Yeni hayatına başla"
+          ],
+          "dialogue": [
+            {
+              "speaker": "Arthur",
+              "text": "Sonunda özgürüm. Geçmiş geride kaldı. Şimdi sadece gelecek var.",
+              "emotion": "peaceful"
+            }
+          ],
+          "rewards": {
+            "money": 500,
+            "honor": 50
+          }
+        }
+      ]
+    }
+  ]
+}

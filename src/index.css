@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cinzel', serif;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  user-select: none;
+}
+
+canvas {
+  display: block;
+  outline: none;
+}
+
+.western-title {
+  font-family: 'Rye', serif;
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.9);
+}
+
+@layer utilities {
+  .text-outline {
+    text-shadow: 
+      -2px -2px 0 #000,
+      2px -2px 0 #000,
+      -2px 2px 0 #000,
+      2px 2px 0 #000;
+  }
+}
