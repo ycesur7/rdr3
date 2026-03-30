@@ -32,12 +32,21 @@ export default function StoryMode({ onExit }) {
     const handleNPCInteract = (event) => {
       setCurrentNPC(event.detail.npcName)
       setShowDialogue(true)
-      // Pointer lock'u kaldır
+      document.exitPointerLock()
+    }
+    
+    const handleShowDialogue = (event) => {
+      setCurrentNPC(event.detail.npcName)
+      setShowDialogue(true)
       document.exitPointerLock()
     }
     
     window.addEventListener('npcInteract', handleNPCInteract)
-    return () => window.removeEventListener('npcInteract', handleNPCInteract)
+    window.addEventListener('showNPCDialogue', handleShowDialogue)
+    return () => {
+      window.removeEventListener('npcInteract', handleNPCInteract)
+      window.removeEventListener('showNPCDialogue', handleShowDialogue)
+    }
   }, [])
 
   useEffect(() => {
